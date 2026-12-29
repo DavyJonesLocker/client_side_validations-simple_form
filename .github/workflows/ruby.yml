@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ruby-version: ['3.2', '3.3', '3.4', '4.0']
+        ruby-version: ['3.2', '3.3', '3.4', '4.0', '4.1']
         gemfile: [ csv_25.0 ]
         channel: ['stable']
 
@@ -35,6 +35,9 @@ jobs:
           - ruby-version: '4.0'
             gemfile: csv_edge
             channel: 'experimental'
+          - ruby-version: '4.1'
+            gemfile: csv_edge
+            channel: 'experimental'
           - ruby-version: 'head'
             gemfile: csv_edge
             channel: 'experimental'
@@ -47,7 +50,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1.349.0
+      uses: ruby/setup-ruby@v1.353.0
       with:
         ruby-version: ${{ matrix.ruby-version }}
         bundler-cache: true
